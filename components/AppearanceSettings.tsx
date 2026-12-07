@@ -1,45 +1,15 @@
 "use client";
 
-import { ChangeEvent, useEffect, useState } from "react";
+import { useState, type ChangeEvent } from "react";
+import { useAppearance, type FontSize } from "@/components/AppearanceProvider";
 
-type Theme = "light" | "dark";
-type FontSize = "small" | "medium" | "large";
-
-function isTheme(value: string | null): value is Theme {
-  return value === "light" || value === "dark";
-}
-
-function isFontSize(value: string | null): value is FontSize {
+function isFontSize(value: string): value is FontSize {
   return value === "small" || value === "medium" || value === "large";
 }
 
 export default function AppearanceSettings() {
   const [isOpen, setIsOpen] = useState(false);
-  const [theme, setTheme] = useState<Theme>("light");
-  const [fontSize, setFontSize] = useState<FontSize>("medium");
-  const [preferencesLoaded, setPreferencesLoaded] = useState(false);
-
-  useEffect(() => {
-    const storedTheme = localStorage.getItem("trackdesk-theme");
-    const storedFontSize = localStorage.getItem("trackdesk-font-size");
-    const nextTheme = isTheme(storedTheme) ? storedTheme : "light";
-    const nextFontSize = isFontSize(storedFontSize) ? storedFontSize : "medium";
-
-    document.documentElement.dataset.theme = nextTheme;
-    document.documentElement.dataset.fontSize = nextFontSize;
-    setTheme(nextTheme);
-    setFontSize(nextFontSize);
-    setPreferencesLoaded(true);
-  }, []);
-
-  useEffect(() => {
-    if (!preferencesLoaded) return;
-
-    document.documentElement.dataset.theme = theme;
-    document.documentElement.dataset.fontSize = fontSize;
-    localStorage.setItem("trackdesk-theme", theme);
-    localStorage.setItem("trackdesk-font-size", fontSize);
-  }, [fontSize, preferencesLoaded, theme]);
+  const { theme, setTheme, fontSize, setFontSize } = useAppearance();
 
   function changeFontSize(event: ChangeEvent<HTMLSelectElement>) {
     const value = event.target.value;

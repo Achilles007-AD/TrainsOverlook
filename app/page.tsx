@@ -1,139 +1,116 @@
- "use client";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import RailAiLogo from "@/components/RailAiLogo";
 
-import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
-
-type RecordItem = {
-  train: string; division: string; direction: string; boardNo: string; siNo: string;
-  trainName: string; loco: string; station: string; status: string; time: string;
-  remarks: string; foisId: string; rowNumber: number;
+export const metadata: Metadata = {
+  title: "TrackDesk | Railway Operations Workspace",
+  description: "A focused workspace for searching train information and reviewing operational details.",
 };
 
-const REFRESH_MS = Number(process.env.NEXT_PUBLIC_REFRESH_MS || 10000);
-
-function statusClass(status: string) {
-  const value = status.toLowerCase();
-  if (value.includes("dep")) return "status status-dep";
-  if (value.includes("arr")) return "status status-arr";
-  return "status";
-}
-
-export default function Home() {
-  const [query, setQuery] = useState("");
-  const [submitted, setSubmitted] = useState("");
-  const [records, setRecords] = useState<RecordItem[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [lastUpdated, setLastUpdated] = useState("");
-  const [autoRefresh, setAutoRefresh] = useState(true);
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  const lookup = useCallback(async (term: string, quiet = false) => {
-    if (!term.trim()) return;
-    if (!quiet) setLoading(true);
-    try {
-      const response = await fetch(`/api/trains?q=${encodeURIComponent(term)}`, { cache: "no-store" });
-      const payload = await response.json();
-      if (!response.ok) throw new Error(payload.error || "Lookup failed.");
-      setRecords(payload.records || []);
-      setError("");
-      setLastUpdated(new Date().toLocaleTimeString());
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong.");
-      if (!quiet) setRecords([]);
-    } finally {
-      if (!quiet) setLoading(false);
-    }
-  }, []);
-
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const term = query.trim();
-    if (!term) {
-      setError("Enter a train number or train name.");
-      inputRef.current?.focus();
-      return;
-    }
-    setSubmitted(term);
-    lookup(term);
-  }
-
-  useEffect(() => {
-    if (!submitted || !autoRefresh) return;
-    const timer = window.setInterval(() => lookup(submitted, true), REFRESH_MS);
-    return () => window.clearInterval(timer);
-  }, [submitted, autoRefresh, lookup]);
-
+export default function HomePage() {
   return (
-    <main className="page-shell">
-      <header className="topbar">
-        <div className="page-context">
-          <span className="section-kicker">WORKSPACE</span>
-          <strong>Train lookup</strong>
-        </div>
-        <div className="topbar-right"><span className="live-dot" /> SHEET SYNC</div>
+    <main className="landing-page">
+      <header className="landing-header">
+        <Link className="landing-brand" href="/" aria-label="TrackDesk home">
+          <RailAiLogo className="landing-mark" />
+          <span>
+            <strong>TRACKDESK</strong>
+            <small>RAIL OPERATIONS WORKSPACE</small>
+          </span>
+        </Link>
+
+        <nav className="landing-nav" aria-label="Landing page navigation">
+          <a href="#capabilities">Capabilities</a>
+          <Link href="/sheets">Sheet library</Link>
+        </nav>
+
+        <Link className="landing-header-cta" href="/lookup">
+          Open workspace <span aria-hidden="true">→</span>
+        </Link>
       </header>
 
-      <section className="hero">
-        <div className="eyebrow"><span /> RAIL OPERATIONS · QUICK LOOKUP</div>
-        <h1>Train information,<br /><em>without the wait.</em></h1>
-        <p>Search by train number or train name to find its locomotive, current station and status.</p>
-
-        <form className="search-panel" onSubmit={submit}>
-          <label htmlFor="train-search">TRAIN NUMBER OR TRAIN NAME</label>
-          <div className="search-row">
-            <span className="search-icon">⌕</span>
-            <input
-              ref={inputRef}
-              id="train-search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="e.g. 00630 or WDSG"
-              autoComplete="off"
-            />
-            <button type="submit" disabled={loading}>{loading ? "Searching…" : "Find train"} <span>→</span></button>
+      <section className="landing-hero">
+        <div className="landing-copy">
+          <div className="landing-eyebrow"><span className="live-dot" /> TRAIN OPERATIONS · WORKSPACE</div>
+          <h1>Railway information,<br /><em>made easier to follow.</em></h1>
+          <p className="landing-description">
+            A clear place to search train data and review station, locomotive, status and last reported time.
+          </p>
+          <div className="landing-actions">
+            <Link className="landing-primary" href="/lookup">
+              Enter train lookup <span aria-hidden="true">→</span>
+            </Link>
+            <a className="landing-secondary" href="#capabilities">
+              Explore features <span aria-hidden="true">↓</span>
+            </a>
           </div>
-          <div className="search-hint">Searches both the TRAIN and Train Name columns.</div>
-        </form>
-      </section>
 
-      <section className="results-section">
-        <div className="results-heading">
-          <div><div className="section-kicker">LOOKUP RESULTS</div><h2>{submitted ? `Matches for “${submitted}”` : "Train details"}</h2></div>
-          <label className="refresh-toggle">
-            <input type="checkbox" checked={autoRefresh} onChange={(e) => setAutoRefresh(e.target.checked)} />
-            <span className="toggle-track" /><span>Auto-refresh</span>
-          </label>
+          <div className="landing-assurance">
+            <span className="assurance-mark"><RailAiLogo className="landing-assurance-icon" /></span>
+            <span>
+              <strong>One connected workspace</strong>
+              <small>Train lookup powered by your Google Sheet</small>
+            </span>
+          </div>
         </div>
 
-        {error && <div className="notice error"><strong>Unable to load data</strong><span>{error}</span></div>}
-        {!submitted && !error && <div className="empty-state"><div className="empty-icon">⌕</div><strong>Ready when you are</strong><span>Enter a train number or train name above to see matching records.</span></div>}
-        {submitted && !error && records.length === 0 && !loading && <div className="empty-state"><div className="empty-icon">∅</div><strong>No matching train found</strong><span>Check the spelling or number and try again.</span></div>}
-
-        {records.length > 0 && <div className="record-list">
-          {records.map((record, index) => (
-            <article className="record-card" key={`${record.rowNumber}-${index}`}>
-              <div className="record-top">
-                <div><span className="record-label">TRAIN</span><h3>{record.train || "—"}</h3><span className="train-name">{record.trainName || "Train name unavailable"}</span></div>
-                <div className="record-status">
-                  <span className="record-label">CURRENT STATUS</span>
-                  <span className={statusClass(record.status)}>{record.status || "Status unavailable"}</span>
-                </div>
-              </div>
-              <div className="record-grid">
-                <div className="data-cell"><span>LOCOMOTIVE (LOCO)</span><strong>{record.loco || "—"}</strong></div>
-                <div className="data-cell"><span>STATION</span><strong>{record.station || "—"}</strong></div>
-                <div className="data-cell"><span>LAST REPORTED TIME</span><strong>{record.time || "—"}</strong></div>
-                <div className="data-cell"><span>DIVISION / DIRECTION</span><strong>{[record.division, record.direction].filter(Boolean).join(" / ") || "—"}</strong></div>
-              </div>
-              {record.remarks && <div className="remarks"><span>REMARKS</span><p>{record.remarks}</p></div>}
-              <div className="record-foot"><span>Sheet row {record.rowNumber}</span><span>Record {index + 1} of {records.length}</span></div>
-            </article>
-          ))}
-        </div>}
-        {lastUpdated && records.length > 0 && <div className="updated-line"><span className="live-dot" /> Last checked {lastUpdated} · refreshes every {Math.round(REFRESH_MS / 1000)} seconds</div>}
+        <div className="landing-visual">
+          <Image
+            src="/railway-hero.svg"
+            width={1040}
+            height={780}
+            alt="A passenger train approaching through a mountain valley at sunrise"
+            priority
+          />
+          <div className="visual-caption">
+            <span className="visual-caption-dot" />
+            <span>RAIL DATA WORKSPACE</span>
+          </div>
+        </div>
       </section>
 
-      <footer><span>TRACKDESK</span><span>INFORMATION SHOWN IS BASED ON THE CONNECTED GOOGLE SHEET.</span></footer>
+      <section className="landing-features" id="capabilities">
+        <div className="features-heading">
+          <div className="landing-eyebrow">BUILT FOR QUICK LOOKUPS</div>
+          <h2>From train number to useful details.</h2>
+          <p>Keep the information you need easy to search, read and extend as more sheets are connected.</p>
+        </div>
+
+        <div className="feature-grid">
+          <article className="feature-card">
+            <span className="feature-icon" aria-hidden="true">⌕</span>
+            <h3>Search simply</h3>
+            <p>Look up records by train number or train name from one focused search.</p>
+          </article>
+          <article className="feature-card">
+            <span className="feature-icon" aria-hidden="true">↗</span>
+            <h3>See the full picture</h3>
+            <p>Review the reported station, locomotive, status, time and remarks together.</p>
+          </article>
+          <article className="feature-card">
+            <span className="feature-icon" aria-hidden="true">▤</span>
+            <h3>Grow with your sheets</h3>
+            <p>Give each future data source its own page in the sheet library.</p>
+          </article>
+        </div>
+      </section>
+
+      <section className="landing-cta">
+        <div>
+          <span className="landing-eyebrow">READY WHEN YOU ARE</span>
+          <h2>Open your train workspace.</h2>
+          <p>Search your connected sheet and get to the information you need.</p>
+        </div>
+        <Link className="landing-primary" href="/lookup">
+          Enter train lookup <span aria-hidden="true">→</span>
+        </Link>
+      </section>
+
+      <footer className="landing-footer">
+        <span>TRACKDESK · RAIL OPERATIONS WORKSPACE</span>
+        <span>Information is based on the connected Google Sheet.</span>
+      </footer>
     </main>
   );
 }

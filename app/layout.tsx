@@ -2,25 +2,22 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./navigation.css";
 import "./preferences.css";
-import Sidebar from "@/components/Sidebar";
-import RailAiLogo from "@/components/RailAiLogo";
+import "./landing.css";
+import AppShell from "@/components/AppShell";
+import { AppearanceProvider } from "@/components/AppearanceProvider";
 
 export const metadata: Metadata = {
-  title: "Train Lookup | Live Operations",
-  description: "Search train numbers or train names and view locomotive, station and running status.",
+  title: "TrackDesk | Railway Operations",
+  description: "A focused workspace for searching train information and reviewing operational details.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <body>
-        <div className="app-layout">
-          <Sidebar />
-          <div className="workspace">{children}</div>
-        </div>
-        <div className="corner-brand" role="img" aria-label="TrackDesk rail AI">
-          <RailAiLogo className="rail-ai-mark" />
-        </div>
+        <AppearanceProvider>
+          <AppShell>{children}</AppShell>
+        </AppearanceProvider>
       </body>
     </html>
   );

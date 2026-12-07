@@ -8,7 +8,7 @@ import AppearanceSettings from "@/components/AppearanceSettings";
 
 export default function Sidebar() {
   const pathname = usePathname();
-  const trainLookupActive = pathname === "/";
+  const trainLookupActive = pathname === "/lookup";
   const sheetLibraryActive = pathname === "/sheets";
   const [pinnedOpen, setPinnedOpen] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -79,7 +79,7 @@ export default function Sidebar() {
         <nav className="sidebar-nav" aria-label="Main navigation">
           <div className="sidebar-group">
             <p className="sidebar-section-label">WORKSPACE</p>
-            <Link className="sidebar-link" href="/" aria-current={trainLookupActive ? "page" : undefined} onClick={closeSidebar}>
+            <Link className="sidebar-link" href="/lookup" aria-current={trainLookupActive ? "page" : undefined} onClick={closeSidebar}>
               <span className="nav-icon" aria-hidden="true">⌕</span>
               <span className="nav-copy">
                 <strong>Train lookup</strong>

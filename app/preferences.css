@@ -216,6 +216,14 @@ html[data-theme="dark"] .sidebar-toggle {
   color: #a8e0bb;
 }
 
+html[data-theme="dark"] .workspace-home-link {
+  color: #b4c6b8;
+}
+
+html[data-theme="dark"] .workspace-home-link:hover {
+  color: #9ce0b6;
+}
+
 html[data-theme="dark"] .sidebar-brand strong span {
   color: #83d2a0;
 }
@@ -303,6 +311,66 @@ html[data-theme="dark"] .error {
   border-color: #603b34;
   background: #2b1d1a;
   color: #f0b4a5;
+}
+
+html[data-theme="dark"] .landing-header,
+html[data-theme="dark"] .landing-features,
+html[data-theme="dark"] .landing-assurance,
+html[data-theme="dark"] .landing-nav {
+  border-color: #2a3930;
+}
+
+html[data-theme="dark"] .landing-brand,
+html[data-theme="dark"] .landing-copy h1,
+html[data-theme="dark"] .features-heading h2,
+html[data-theme="dark"] .feature-card h3 {
+  color: #e6eee8;
+}
+
+html[data-theme="dark"] .landing-brand small,
+html[data-theme="dark"] .landing-description,
+html[data-theme="dark"] .landing-nav a,
+html[data-theme="dark"] .landing-secondary,
+html[data-theme="dark"] .features-heading > p,
+html[data-theme="dark"] .feature-card p,
+html[data-theme="dark"] .landing-footer {
+  color: #9eada2;
+}
+
+html[data-theme="dark"] .landing-copy h1 em {
+  color: #8bd6a7;
+}
+
+html[data-theme="dark"] .landing-eyebrow {
+  color: #a7d6b3;
+}
+
+html[data-theme="dark"] .landing-assurance strong {
+  color: #d7e3da;
+}
+
+html[data-theme="dark"] .landing-assurance small {
+  color: #9eada2;
+}
+
+html[data-theme="dark"] .feature-card {
+  border-color: #2a3930;
+  background: #151f19;
+  box-shadow: 0 10px 28px #00000018;
+}
+
+html[data-theme="dark"] .feature-card:hover {
+  border-color: #45634d;
+  box-shadow: 0 15px 32px #00000030;
+}
+
+html[data-theme="dark"] .feature-icon {
+  background: #203a2b;
+  color: #9ce0b6;
+}
+
+html[data-theme="dark"] .landing-footer span:first-child {
+  color: #a9cbb1;
 }
 
 @media (max-width: 720px) {

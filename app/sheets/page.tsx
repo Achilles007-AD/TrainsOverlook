@@ -1,4 +1,10 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Sheet Library | TrackDesk",
+  description: "Manage connected railway data sheets in the TrackDesk workspace.",
+};
 
 export default function SheetsPage() {
   return (
@@ -27,7 +33,7 @@ export default function SheetsPage() {
               <p>Search train numbers and names, and view the latest reported details.</p>
             </div>
             <span className="sheet-connected"><span className="live-dot" /> Connected</span>
-            <Link className="sheet-open-link" href="/">Open lookup <span aria-hidden="true">→</span></Link>
+            <Link className="sheet-open-link" href="/lookup">Open lookup <span aria-hidden="true">→</span></Link>
           </article>
 
           <article className="sheet-coming-soon">

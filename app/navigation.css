@@ -293,6 +293,33 @@
   padding-left: 54px;
 }
 
+.topbar-leading {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 17px;
+}
+
+.workspace-home-link {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  color: #64796a;
+  font: 600 11px 'DM Sans', sans-serif;
+  text-decoration: none;
+  transition: color .15s ease;
+}
+
+.workspace-home-link:hover {
+  color: var(--green);
+}
+
+.workspace-home-link:focus-visible {
+  outline: 2px solid #4d9b73;
+  outline-offset: 3px;
+}
+
 .page-context {
   display: grid;
   gap: 3px;

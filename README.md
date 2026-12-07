@@ -31,7 +31,7 @@ npm install
 npm run dev
 ```
 
-6. Open http://localhost:3000. Restart the dev server after changing `.env.local`.
+6. Open http://localhost:3000 and select **Enter train lookup** to open the search workspace. Use **Home** in the lookup header to return. Restart the dev server after changing `.env.local`.
 
 Keep `.env.local` private. Never copy real service-account credentials into `.env.example` or commit them.
 
@@ -56,7 +56,7 @@ Do not commit `.env.local`, service-account JSON files, or private keys to GitHu
 - All matching rows are displayed, not just the first one.
 - The page rechecks the current search every 10 seconds by default. Change `NEXT_PUBLIC_REFRESH_MS` to adjust this.
 - The API applies a short 5-second per-instance cache to reduce repeated Sheets API calls.
-- Use **Settings** in the navigation drawer to choose a light or dark theme and small, default, or large display text. Preferences are saved in the browser.
+- Use **Settings** in the navigation drawer to choose a light or dark theme and small, default, or large display text. Dark is the default theme; preferences are saved in the browser.
 - Fields are read by column position based on the provided screenshot: A TRAIN, B DIV, C UP/DN, D BD No, E SI No, F Train Name, G LOCO, H Station, I Status, J Time, K Remarks, L FOISID.
 
 ## Troubleshooting
