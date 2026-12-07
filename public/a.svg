@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="780" viewBox="0 0 1040 780" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="520" y1="0" x2="520" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4C99E"/>
+      <stop offset=".58" stop-color="#F9DDAF"/>
+      <stop offset="1" stop-color="#F7EBC8"/>
+    </linearGradient>
+    <linearGradient id="mountain" x1="520" y1="180" x2="520" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9EAAA0"/>
+      <stop offset="1" stop-color="#6D8877"/>
+    </linearGradient>
+    <linearGradient id="valley" x1="520" y1="375" x2="520" y2="780" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#789B76"/>
+      <stop offset="1" stop-color="#416D55"/>
+    </linearGradient>
+    <linearGradient id="trainFront" x1="520" y1="350" x2="520" y2="650" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8F5E9"/>
+      <stop offset="1" stop-color="#D6E1D2"/>
+    </linearGradient>
+    <linearGradient id="trainSide" x1="650" y1="360" x2="810" y2="570" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9E8D9"/>
+      <stop offset="1" stop-color="#B9C9B5"/>
+    </linearGradient>
+    <linearGradient id="windshield" x1="510" y1="390" x2="510" y2="478" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#315B56"/>
+      <stop offset="1" stop-color="#173E3C"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0" cy="0" r="1" gradientTransform="matrix(0 195 -195 0 530 315)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF1C4" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#F7D49D" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="trainShadow" x="250" y="545" width="565" height="165" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+  <rect width="1040" height="780" rx="36" fill="url(#sky)"/>
+  <circle cx="530" cy="300" r="195" fill="url(#sunGlow)"/>
+  <circle cx="530" cy="300" r="72" fill="#FFF0BE" fill-opacity=".92"/>
+  <path d="M0 365c142-30 262-28 390 4 131 33 263 34 394-2 91-25 173-28 256-11v174H0V365Z" fill="#E8D4B5" fill-opacity=".52"/>
+  <g stroke="#FFF1D6" stroke-linecap="round" stroke-opacity=".38" stroke-width="3">
+    <path d="m530 186 0-47"/>
+    <path d="m441 211-26-39"/>
+    <path d="m620 211 26-39"/>
+    <path d="m378 278-44-13"/>
+    <path d="m682 278 44-13"/>
+  </g>
+  <path d="m0 481 167-224 83 105 122-190 177 268 138-211 122 174 127-145 104 174v348H0V481Z" fill="#C5C6B4"/>
+  <path d="m112 332 55-75 38 49-20-8-17-24-18 25-16 21-22 12Z" fill="#F6ECDD"/>
+  <path d="m309 236 63-64 71 108-34-20-34-48-23 42-18 21-25-39Z" fill="#FBF0DD"/>
+  <path d="m639 316 48-113 66 94-30-14-35-42-21 49-28 26Z" fill="#F5EADA"/>
+  <path d="m832 330 104-116 76 129v271H0V505c124-23 235-22 342 2 146 32 295 30 447-4 87-20 171-25 251-17V330Z" fill="url(#mountain)"/>
+  <path d="M0 473c113-48 225-53 340-15 121 40 242 45 367 9 115-34 226-39 333-13v326H0V473Z" fill="#769276"/>
+  <path d="M0 545c126-42 250-39 372 8 105 40 215 43 330 8 120-37 233-41 338-14v233H0V545Z" fill="url(#valley)"/>
+  <path d="M0 570c135-55 269-52 403 8 103 46 206 52 310 18 123-40 232-43 327-12v196H0V570Z" fill="#5E845F"/>
+  <g fill="#3E694E" opacity=".8">
+    <path d="m67 492 29-78 29 78h-18l-11-29-11 29H67Z"/>
+    <path d="m122 516 22-60 22 60h-14l-8-23-8 23h-14Z"/>
+    <path d="m190 499 26-70 26 70h-16l-10-25-10 25h-16Z"/>
+    <path d="m854 488 30-81 30 81h-18l-12-30-11 30h-19Z"/>
+    <path d="m920 516 23-63 23 63h-14l-9-24-9 24h-14Z"/>
+    <path d="m974 494 27-74 27 74h-16l-11-27-11 27h-16Z"/>
+  </g>
+  <g fill="#527955" opacity=".92">
+    <path d="m43 569 33-88 33 88H89l-13-33-13 33H43Z"/>
+    <path d="m143 587 26-69 26 69h-16l-10-26-10 26h-16Z"/>
+    <path d="m817 571 34-92 34 92h-20l-14-35-13 35h-21Z"/>
+    <path d="m929 592 26-71 27 71h-16l-11-27-10 27h-16Z"/>
+  </g>
+  <path d="M0 651c123-27 252-25 389 7 125 29 258 32 400 8 93-16 177-18 251-7v121H0V651Z" fill="#E7E1CC"/>
+  <path d="m0 708 429-222m611 222L565 486" stroke="#B3AE99" stroke-width="15" stroke-linecap="round" opacity=".65"/>
+  <g stroke="#DED7C2" stroke-width="10" stroke-linecap="round">
+    <path d="m166 676 709 0"/>
+    <path d="m249 631 542 0"/>
+    <path d="m319 593 403 0"/>
+    <path d="m379 559 285 0"/>
+    <path d="m429 530 190 0"/>
+    <path d="m469 507 116 0"/>
+  </g>
+  <g stroke="#3C4F43" stroke-linecap="round">
+    <path d="m216 780 290-292" stroke-width="12"/>
+    <path d="m824 780-289-292" stroke-width="12"/>
+    <path d="m238 780 282-292" stroke="#D5C9A9" stroke-width="4"/>
+    <path d="m802 780-282-292" stroke="#D5C9A9" stroke-width="4"/>
+  </g>
+  <ellipse cx="530" cy="627" rx="255" ry="54" fill="#183B2D" fill-opacity=".35" filter="url(#trainShadow)"/>
+  <g>
+    <path d="m643 357 19-43h39l27 46" stroke="#334F43" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m656 314 57 1" stroke="#334F43" stroke-width="7" stroke-linecap="round"/>
+    <path d="m781 378 124 17c25 3 44 20 55 42l32 76-137 39-108-53 34-121Z" fill="#D6E0D0" stroke="#A9BCA9" stroke-width="3"/>
+    <path d="m810 401 91 13c17 2 31 13 39 28l21 49-111 31-63-38 23-83Z" fill="#28554A"/>
+    <path d="m861 407-6 101m57-91 11 75" stroke="#D5E0D2" stroke-width="7"/>
+    <path d="m835 526 140-40 12 27-128 39-24-26Z" fill="#477A5B"/>
+    <circle cx="887" cy="550" r="18" fill="#283B31"/>
+    <circle cx="887" cy="550" r="8" fill="#B7C7B5"/>
+    <circle cx="953" cy="530" r="16" fill="#283B31"/>
+    <circle cx="953" cy="530" r="7" fill="#B7C7B5"/>
+    <path d="m600 355 128 15c26 3 48 20 60 43l55 109-147 47-105-74 9-140Z" fill="url(#trainSide)" stroke="#A9BCA9" stroke-width="3"/>
+    <path d="m621 383 99 11c17 2 32 13 40 28l35 67-118 35-72-51 16-90Z" fill="#28554A"/>
+    <path d="m675 389 8 119m57-105 24 88" stroke="#D5E0D2" stroke-width="7"/>
+    <path d="m647 520 161-43 15 31-147 48-30-21Z" fill="#477A5B"/>
+    <path d="m699 574 126-40" stroke="#344C3D" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="735" cy="575" r="21" fill="#283B31"/>
+    <circle cx="735" cy="575" r="9" fill="#B7C7B5"/>
+    <circle cx="797" cy="557" r="18" fill="#283B31"/>
+    <circle cx="797" cy="557" r="8" fill="#B7C7B5"/>
+  </g>
+  <path d="m393 357 215 0c19 0 35 13 39 31l46 210c4 19-10 37-30 37H367c-20 0-34-18-30-38l44-209c4-18 17-31 32-31Z" fill="url(#trainFront)" stroke="#C1D0C2" stroke-width="4"/>
+  <path d="m414 384 177 0c13 0 24 9 27 22l16 66H393l14-66c2-13 4-22 7-22Z" fill="url(#windshield)"/>
+  <path d="m505 386-2 85" stroke="#C5D8CD" stroke-width="8"/>
+  <path d="m424 449 31-42m128 42-31-42" stroke="#A6C3B5" stroke-width="3" stroke-linecap="round"/>
+  <path d="m382 487 281 0 16 77H365l17-77Z" fill="#E9EBDD"/>
+  <path d="m369 554 327 0 9 43c2 15-9 27-25 27H372c-16 0-27-13-24-29l21-41Z" fill="#327151"/>
+  <path d="m364 593 341 0 4 19c2 13-9 23-23 23H368c-15 0-24-11-22-25l18-17Z" fill="#D6A654"/>
+  <path d="m384 492-9 47m296-47 10 47" stroke="#C4D0C1" stroke-width="5"/>
+  <rect x="375" y="520" width="24" height="24" rx="9" fill="#FFF1B6"/>
+  <rect x="657" y="520" width="24" height="24" rx="9" fill="#FFF1B6"/>
+  <circle cx="387" cy="532" r="22" fill="#FFE18A" fill-opacity=".17"/>
+  <circle cx="669" cy="532" r="22" fill="#FFE18A" fill-opacity=".17"/>
+  <path d="m453 575 0 15m156-15 0 15" stroke="#496A53" stroke-width="4" stroke-linecap="round"/>
+  <rect x="473" y="566" width="116" height="30" rx="7" fill="#E7EFE3"/>
+  <text x="531" y="586" text-anchor="middle" fill="#456A50" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2">EXPRESS</text>
+  <path d="m365 617 29 18 28-18m210 18 29-18 25 18" stroke="#273D31" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M510 633v19m-14-2h28" stroke="#273D31" stroke-width="8" stroke-linecap="round"/>
+  <g opacity=".95">
+    <rect x="55" y="57" width="244" height="78" rx="17" fill="#FFFDF8" fill-opacity=".84"/>
+    <circle cx="82" cy="85" r="6" fill="#D7974A"/>
+    <text x="99" y="89" fill="#5D6E59" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.7">FIRST LIGHT</text>
+    <text x="81" y="114" fill="#7B8877" font-family="Arial,sans-serif" font-size="12">Mountain route · 06:12</text>
+  </g>
+  <g opacity=".92">
+    <rect x="735" y="657" width="250" height="67" rx="16" fill="#FFFDF8" fill-opacity=".9"/>
+    <circle cx="763" cy="690" r="15" fill="#E6F0E4"/>
+    <path d="M753 692h20m-16-6h12v12h-12z" stroke="#427555" stroke-width="2" stroke-linejoin="round"/>
+    <text x="788" y="686" fill="#738172" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.4">RAIL OPERATIONS</text>
+    <text x="788" y="705" fill="#344C3D" font-family="Arial,sans-serif" font-size="12" font-weight="700">A new day on the line</text>
+  </g>
+</svg>

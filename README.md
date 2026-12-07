@@ -39,13 +39,13 @@ Keep `.env.local` private. Never copy real service-account credentials into `.en
 
 1. Push this folder to a private GitHub repository.
 2. Import the repository at https://vercel.com/new.
-3. In Vercel → Project → Settings → Environment Variables, add the four server-side variables:
+3. Vercel does not read your local `.env.local`. In Vercel → Project → Settings → Environment Variables, add the four server-side variables for **Production** (and **Preview** too if you are testing a preview deployment):
    - `GOOGLE_SHEET_ID`
    - `GOOGLE_SHEET_RANGE`
    - `GOOGLE_CLIENT_EMAIL`
    - `GOOGLE_PRIVATE_KEY`
 4. Optionally add `NEXT_PUBLIC_REFRESH_MS` (default 10000).
-5. Deploy. Vercel provides a public `*.vercel.app` URL. Add a custom domain in project settings if desired.
+5. Redeploy after adding or changing environment variables. Vercel provides a public `*.vercel.app` URL. Add a custom domain in project settings if desired.
 
 Do not commit `.env.local`, service-account JSON files, or private keys to GitHub.
 
