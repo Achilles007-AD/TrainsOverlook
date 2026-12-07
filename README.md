@@ -65,7 +65,7 @@ Do not commit `.env.local`, service-account JSON files, or private keys to GitHu
 - **Unable to parse range / 400:** set the exact tab name in `GOOGLE_SHEET_RANGE`. The URL `gid` is not accepted as an A1 range name.
 - **No matches:** confirm the tab contains the expected A:L columns and that row 1 is the header.
 - **Private key error:** preserve line breaks or use literal `\n` sequences in the environment variable.
-- **Google Sheets is not configured:** check that all four `GOOGLE_*` variables are set in `.env.local`, then restart the dev server.
+- **Google Sheets is not configured:** locally, check all four `GOOGLE_*` variables in `.env.local` and restart the dev server. On Vercel, verify the missing variable names reported by the API in the same project and deployment environment, then redeploy.
 
 ## Data and privacy
 

@@ -27,8 +27,20 @@ export async function findTrainRecords(query: string): Promise<TrainRecord[]> {
   const clientEmail = process.env.GOOGLE_CLIENT_EMAIL;
   const privateKey = process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, "\n");
 
-  if (!spreadsheetId || !range || !clientEmail || !privateKey) {
-    throw new Error("Google Sheets is not configured. Add the required environment variables.");
+  const requiredVariables: ReadonlyArray<readonly [string, string | undefined]> = [
+    ["GOOGLE_SHEET_ID", spreadsheetId],
+    ["GOOGLE_SHEET_RANGE", range],
+    ["GOOGLE_CLIENT_EMAIL", clientEmail],
+    ["GOOGLE_PRIVATE_KEY", privateKey],
+  ];
+  const missingVariables = requiredVariables
+    .filter(([, value]) => !value?.trim())
+    .map(([name]) => name);
+
+  if (!spreadsheetId?.trim() || !range?.trim() || !clientEmail?.trim() || !privateKey?.trim()) {
+    throw new Error(
+      `Google Sheets is not configured. Missing environment variable(s): ${missingVariables.map(([name]) => name).join(", ")}.`,
+    );
   }
   if (range.includes("YOUR_TAB_NAME")) {
     throw new Error("Set GOOGLE_SHEET_RANGE to the exact sheet tab name, for example: 'Train Data!A:L'.");
