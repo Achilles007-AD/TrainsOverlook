@@ -20,6 +20,8 @@ function statusClass(status: string) {
 
 export default function TrainLookupPage() {
   const [query, setQuery] = useState("");
+  const [suggestions, setSuggestions] = useState<string[]>([]);
+  const [suggestionError, setSuggestionError] = useState("");
   const [submitted, setSubmitted] = useState("");
   const [records, setRecords] = useState<RecordItem[]>([]);
   const [loading, setLoading] = useState(false);
@@ -27,6 +29,38 @@ export default function TrainLookupPage() {
   const [lastUpdated, setLastUpdated] = useState("");
   const [autoRefresh, setAutoRefresh] = useState(true);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const term = query.trim();
+    if (term.length < 2) {
+      setSuggestions([]);
+      setSuggestionError("");
+      return;
+    }
+
+    const controller = new AbortController();
+    setSuggestions([]);
+    setSuggestionError("");
+    const timer = window.setTimeout(async () => {
+      try {
+        const response = await fetch(
+          `/api/trains?q=${encodeURIComponent(term)}&mode=suggestions`,
+          { cache: "no-store", signal: controller.signal },
+        );
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.error || "Could not load train name suggestions.");
+        setSuggestions(payload.suggestions || []);
+      } catch (err) {
+        if (controller.signal.aborted) return;
+        setSuggestionError(err instanceof Error ? err.message : "Could not load train name suggestions.");
+      }
+    }, 250);
+
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [query]);
 
   const lookup = useCallback(async (term: string, quiet = false) => {
     if (!term.trim()) return;
@@ -93,12 +127,17 @@ export default function TrainLookupPage() {
               id="train-search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
+              list="train-name-suggestions"
               placeholder="e.g. 00630 or WDSG"
               autoComplete="off"
             />
+            <datalist id="train-name-suggestions">
+              {suggestions.map((name) => <option key={name} value={name} />)}
+            </datalist>
             <button type="submit" disabled={loading}>{loading ? "Searching…" : "Find train"} <span>→</span></button>
           </div>
-          <div className="search-hint">Searches both the TRAIN and Train Name columns.</div>
+          <div className="search-hint">Type two or more characters for train name suggestions. Searches both TRAIN and Train Name.</div>
+          {suggestionError && <div className="search-hint" role="status">{suggestionError}</div>}
         </form>
       </section>
 

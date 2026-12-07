@@ -11,25 +11,57 @@ const CACHE_MS = 5000;
 
 export async function GET(request: NextRequest) {
   const query = (request.nextUrl.searchParams.get("q") ?? "").trim();
+  const suggestionsOnly = request.nextUrl.searchParams.get("mode") === "suggestions";
   if (!query) {
-    return NextResponse.json({ records: [], message: "Enter a train number or train name." });
+    return NextResponse.json(suggestionsOnly
+      ? { suggestions: [], message: "Enter a train number or train name." }
+      : { records: [], message: "Enter a train number or train name." });
   }
 
   try {
     const now = Date.now();
-    if (query.toLowerCase() === cachedQuery && now - cachedAt < CACHE_MS) {
+    if (!suggestionsOnly && query.toLowerCase() === cachedQuery && now - cachedAt < CACHE_MS) {
       return NextResponse.json({ records: cachedData, cached: true });
     }
 
-    const records = await findTrainRecords(query);
-    cachedQuery = query.toLowerCase();
-    cachedAt = now;
-    cachedData = records;
+    let cached = false;
+    let records: Awaited<ReturnType<typeof findTrainRecords>>;
+    if (query.toLowerCase() === cachedQuery && now - cachedAt < CACHE_MS) {
+      records = cachedData;
+      cached = true;
+    } else {
+      records = await findTrainRecords(query);
+      cachedQuery = query.toLowerCase();
+      cachedAt = now;
+      cachedData = records;
+    }
+
+    if (suggestionsOnly) {
+      const normalizedQuery = query.toLocaleLowerCase();
+      const names = new Map<string, string>();
+      for (const record of records) {
+        const name = record.trainName.trim();
+        const normalizedName = name.toLocaleLowerCase();
+        if (name && normalizedName.includes(normalizedQuery) && !names.has(normalizedName)) {
+          names.set(normalizedName, name);
+        }
+      }
+
+      const suggestions = [...names.values()]
+        .sort((left, right) => {
+          const leftStartsWith = left.toLocaleLowerCase().startsWith(normalizedQuery);
+          const rightStartsWith = right.toLocaleLowerCase().startsWith(normalizedQuery);
+          return Number(rightStartsWith) - Number(leftStartsWith) || left.localeCompare(right);
+        })
+        .slice(0, 8);
+
+      return NextResponse.json({ suggestions, cached });
+    }
 
     return NextResponse.json({
       records,
       fetchedAt: new Date().toISOString(),
-      cached: false,
+      cached,
     }, {
       headers: { "Cache-Control": "no-store, max-age=0" },
     });

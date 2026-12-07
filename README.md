@@ -53,6 +53,7 @@ Do not commit `.env.local`, service-account JSON files, or private keys to GitHu
 
 - Search matches text in column A (TRAIN) **or** column F (Train Name), case-insensitively.
 - Partial text matches are supported; for example `WDSG` can match a longer train name.
+- After entering at least two characters, up to eight matching train-name suggestions appear in the search field.
 - All matching rows are displayed, not just the first one.
 - The page rechecks the current search every 10 seconds by default. Change `NEXT_PUBLIC_REFRESH_MS` to adjust this.
 - The API applies a short 5-second per-instance cache to reduce repeated Sheets API calls.
