@@ -64,7 +64,7 @@ Do not commit `.env.local`, service-account JSON files, or private keys to GitHu
 - **403 / permission denied:** share the spreadsheet with the service account email and ensure the Sheets API is enabled.
 - **Unable to parse range / 400:** set the exact tab name in `GOOGLE_SHEET_RANGE`. The URL `gid` is not accepted as an A1 range name.
 - **No matches:** confirm the tab contains the expected A:L columns and that row 1 is the header.
-- **Private key error:** preserve line breaks or use literal `\n` sequences in the environment variable.
+- **Private key error / `DECODER routines::unsupported`:** set `GOOGLE_PRIVATE_KEY` to only the PEM `private_key` value from the service-account JSON, including its BEGIN/END lines. Use actual line breaks or literal `\n` sequences; do not use the full JSON file. In Vercel, redeploy after changing it.
 - **Google Sheets is not configured:** locally, check all four `GOOGLE_*` variables in `.env.local` and restart the dev server. On Vercel, verify the missing variable names reported by the API in the same project and deployment environment, then redeploy.
 
 ## Data and privacy

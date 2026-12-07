@@ -1,3 +1,4 @@
+import { createPrivateKey } from "node:crypto";
 import { google } from "googleapis";
 
 export type TrainRecord = {
@@ -44,6 +45,14 @@ export async function findTrainRecords(query: string): Promise<TrainRecord[]> {
   }
   if (range.includes("YOUR_TAB_NAME")) {
     throw new Error("Set GOOGLE_SHEET_RANGE to the exact sheet tab name, for example: 'Train Data!A:L'.");
+  }
+
+  try {
+    createPrivateKey(privateKey);
+  } catch {
+    throw new Error(
+      "GOOGLE_PRIVATE_KEY is not a valid PEM key. Set it to the private_key value only, including the BEGIN/END lines; do not use the full service-account JSON.",
+    );
   }
 
   const auth = new google.auth.JWT({
