@@ -39,7 +39,7 @@ export async function findTrainRecords(query: string): Promise<TrainRecord[]> {
 
   if (!spreadsheetId?.trim() || !range?.trim() || !clientEmail?.trim() || !privateKey?.trim()) {
     throw new Error(
-      `Google Sheets is not configured. Missing environment variable(s): ${missingVariables.map(([name]) => name).join(", ")}.`,
+      `Google Sheets is not configured. Missing environment variable(s): ${missingVariables.join(", ")}.`,
     );
   }
   if (range.includes("YOUR_TAB_NAME")) {
